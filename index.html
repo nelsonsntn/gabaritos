@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a44">
+<title>Gabaritos · fotografar as folhas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Início -->
+<section id="tela-inicio" class="tela tela-clara">
+  <div class="inicio">
+    <img src="icone.svg" alt="" class="inicio-icone">
+    <h1>Gabaritos</h1>
+    <p class="lede">Fotografe as folhas de respostas da turma, uma depois da outra. No fim sai um PDF pronto para o
+      Corretor de Gabaritos.</p>
+    <ol class="passos">
+      <li>Ponha a folha numa mesa, de preferência de cor escura, com boa luz.</li>
+      <li>Aponte o celular até aparecerem os quatro quadrados pretos dos cantos. A foto sai sozinha.</li>
+      <li>Troque a folha e repita. Quando terminar, envie o PDF para o computador.</li>
+    </ol>
+    <button id="abrir-camera" class="botao botao-principal">Abrir a câmera</button>
+    <button id="ver-fila" class="botao" hidden></button>
+    <label class="botao botao-discreto">
+      Usar fotos da galeria
+      <input id="galeria" type="file" accept="image/*" multiple hidden>
+    </label>
+    <p id="inicio-aviso" class="aviso" role="alert" hidden></p>
+    <p class="nota">As fotos ficam só neste celular. Nada é enviado, a não ser o PDF que você mesmo compartilhar.</p>
+  </div>
+</section>
+
+<!-- Câmera -->
+<section id="tela-camera" class="tela tela-camera" hidden>
+  <div class="visor">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="moldura"></canvas>
+    <div id="flash" class="flash"></div>
+    <p id="situacao" class="situacao" aria-live="polite">Aponte para uma folha</p>
+  </div>
+  <header class="barra-camera">
+    <button id="sair-camera" class="botao-icone" aria-label="Voltar">←</button>
+    <span id="contador" class="contador">0 folhas</span>
+    <button id="lanterna" class="botao-icone" aria-label="Lanterna" aria-pressed="false" hidden>☀</button>
+  </header>
+  <footer class="rodape-camera">
+    <div id="tira" class="tira" aria-label="Folhas fotografadas"></div>
+    <div class="acoes-camera">
+      <button id="disparar" class="disparo" aria-label="Fotografar agora"></button>
+      <button id="terminar" class="botao botao-claro">Terminar</button>
+    </div>
+  </footer>
+</section>
+
+<!-- Revisão -->
+<section id="tela-revisao" class="tela tela-clara" hidden>
+  <header class="topo">
+    <h2 id="revisao-titulo">Folhas</h2>
+    <button id="continuar" class="botao">Fotografar mais</button>
+  </header>
+  <p class="dica">Toque numa folha para ver de perto ou apagar.</p>
+  <div id="grade" class="grade"></div>
+  <div class="acoes-revisao">
+    <button id="enviar" class="botao botao-principal">Enviar PDF</button>
+    <button id="baixar" class="botao">Baixar PDF</button>
+    <button id="nova-turma" class="botao botao-discreto">Nova turma (apagar estas folhas)</button>
+  </div>
+  <p id="revisao-aviso" class="aviso" role="alert" hidden></p>
+</section>
+
+<!-- Folha ampliada -->
+<dialog id="ampliada" class="ampliada">
+  <img id="ampliada-img" alt="Folha fotografada">
+  <p id="ampliada-info"></p>
+  <div class="acoes-dialogo">
+    <button id="apagar" class="botao botao-perigo">Apagar esta folha</button>
+    <button id="fechar" class="botao">Fechar</button>
+  </div>
+</dialog>
+
+<canvas id="trabalho" hidden></canvas>
+<script src="js/layout.js"></script>
+<script src="js/omr.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/fila.js"></script>
+<script src="js/folhas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
