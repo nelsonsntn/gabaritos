@@ -1,6 +1,6 @@
 /* Service worker dos Gabaritos: guarda o app para funcionar sem internet.
    A versão muda a cada atualização (atualizar.sh), e o cache antigo é descartado. */
-const VERSAO="gabaritos-20261204-125627";
+const VERSAO="gabaritos-20261208-152108";
 const ESSENCIAIS=["./","./index.html","./estilo.css","./manifest.webmanifest","./icone.svg","./icone-180.png","./icone-192.png",
   "./icone-512.png","./icone-mascara-512.png","./js/layout.js","./js/omr.js","./js/pdf.js","./js/fila.js","./js/folhas.js","./js/app.js"];
 

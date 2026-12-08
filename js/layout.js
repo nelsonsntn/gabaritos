@@ -21,6 +21,9 @@
   // Código no rodapé: 6 bits para o nº de questões + 1 bit para 4 alternativas.
   const CODIGO = { x0: 60, passo: 9, y: 285, lado: 3.5, bits: 7 };
   const NOME = { x: 18, y: 30, largura: 174, altura: 18 };
+  // Escudos opcionais no cabeçalho (quadrado de 12 mm), alinhados com a caixa do nome.
+  // Ficam longe das âncoras e da marca de orientação, para a leitura não se confundir.
+  const ESCUDO = { lado: 12, y: 16.5, xEsquerda: 18, xDireita: 180 };
 
   const MAX_QUESTOES = 60;
   const POR_COLUNA = 20;
@@ -95,7 +98,7 @@
   }
 
   return {
-    PAGINA, ANCORAS, ANCORA_LADO, MARCA_ORIENTACAO, CODIGO, NOME,
+    PAGINA, ANCORAS, ANCORA_LADO, MARCA_ORIENTACAO, CODIGO, NOME, ESCUDO,
     MAX_QUESTOES, BOLHA_RAIO, BOLHA_PASSO, LETRAS,
     montar, codificar, decodificar, posicoesCodigo, letrasDe,
   };
